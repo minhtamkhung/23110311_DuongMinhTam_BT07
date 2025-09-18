@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout_admin}">
+<head>
+    <title th:text="${category.id == null ? 'Thêm Category' : 'Chỉnh sửa Category'}"></title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="container mt-4">
+        <h2 th:text="${category.id == null ? 'Thêm Category' : 'Chỉnh sửa Category'}"></h2>
+
+        <!-- Form upload cần enctype -->
+        <form th:action="@{/admin/categories/save}" 
+              th:object="${category}" 
+              method="post" 
+              enctype="multipart/form-data">
+
+            <input type="hidden" th:field="*{id}"/>
+
+            <!-- Tên Category -->
+            <div class="mb-3">
+                <label class="form-label">Tên Category</label>
+                <input type="text" class="form-control" th:field="*{name}" required/>
+            </div>
+
+            <!-- Upload Icon -->
+            <div class="mb-3">
+                <label class="form-label">Icon</label>
+                <input type="file" class="form-control" name="iconFile"/>
+
+                <!-- Nếu category có icon thì hiển thị -->
+                <div class="mt-2" th:if="${category.icon != null}">
+                    <img th:src="@{'/uploads/' + ${category.icon}}" alt="icon" width="100"/>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <button type="submit" class="btn btn-success">Lưu</button>
+            <a th:href="@{/admin/categories}" class="btn btn-secondary">Quay lại</a>
+        </form>
+    </div>
+</main>
+</body>
+</html>

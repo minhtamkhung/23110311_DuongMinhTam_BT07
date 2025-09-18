@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout_admin}">
+<head>
+    <title>Chi tiết danh mục</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <h2>Chi tiết Danh mục</h2>
+        <div th:if="${category}">
+            <p><strong>ID:</strong> <span th:text="${category.id}"></span></p>
+            <p><strong>Tên:</strong> <span th:text="${category.name}"></span></p>
+            <h3>Danh sách sản phẩm</h3>
+            <ul>
+                <li th:each="product : ${products}" th:text="${product.name}"></li>
+                <li th:if="${products.isEmpty()}">Không có sản phẩm nào</li>
+            </ul>
+            <a th:href="@{/admin/categories}" class="btn">Quay lại</a>
+        </div>
+        <div th:unless="${category}" class="error">Danh mục không tồn tại</div>
+    </div>
+</body>
+</html>
